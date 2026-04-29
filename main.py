@@ -213,7 +213,7 @@ def recommend_all(top_n: int = 5):
 def download_single(organizer: str, top_n: int = 3):
     data = recommend(organizer=organizer, top_n=top_n)
     rows = [{"Organizer": organizer, "Rank": r["rank"], "Sponsor": r["sponsor_name"],
-             "Industry": r["sponsorIndustry"], "Score": r["score"], "Why Recommended": r["why"]}
+             "Industry": r["sponsor_Industry"], "Score": r["score"], "Why Recommended": r["why"]}
             for r in data["recommendations"]]
     buf = io.StringIO()
     pd.DataFrame(rows).to_csv(buf, index=False)
@@ -226,7 +226,7 @@ def download_single(organizer: str, top_n: int = 3):
 def download_all(top_n: int = 5):
     data = recommend_all(top_n=top_n)
     rows = [{"Organizer": item["organizer"], "Rank": r["rank"], "Sponsor": r["sponsor_name"],
-             "Industry": r["sponsorIndustry"], "Score": r["score"], "Why Recommended": r["why"]}
+             "Industry": r["sponsor_Industry"], "Score": r["score"], "Why Recommended": r["why"]}
             for item in data for r in item["recommendations"]]
     buf = io.StringIO()
     pd.DataFrame(rows).to_csv(buf, index=False)

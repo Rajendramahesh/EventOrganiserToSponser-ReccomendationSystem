@@ -506,7 +506,7 @@ function renderCards(orgs) {
       <div class="org-card-name">${org.Name || '—'}</div>
       <div class="org-card-vision">${capitalise(org.Vision || '—')}</div>
       <div class="card-meta">
-        <span class="card-badge" style="background:${bg};color:${ac};border-color:${ac}33;">🏭 ${capitalise(org._Industry_targated || '—')}</span>
+        <span class="card-badge" style="background:${bg};color:${ac};border-color:${ac}33;">🏭 ${capitalise(org.Industry_targeted || '—')}</span>
         <span class="card-badge">👥 ${org.Avg_attendees || '—'}</span>
         <span class="card-badge">📅 ${org.Events_freq || '—'}</span>
         ${org.Event_type       ? `<span class="card-badge">🎤 ${org.Event_type}</span>` : ''}
